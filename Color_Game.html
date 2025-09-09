@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Guessing Game</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .game-container {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #333;
+    }
+
+    .color-display {
+      background-color: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 2px solid #ccc;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 2em;
+      color: #333;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .color-btn {
+      width: 100px;
+      height: 100px;
+      border: none;
+      cursor: pointer;
+      margin: 5px;
+      transition: transform 0.3s;
+    }
+
+    .color-btn:hover {
+      transform: scale(1.1);
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1.2em;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    #result {
+      font-size: 1.5em;
+      color: green;
+      margin-top: 20px;
+    }
+
+    #reset {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Guess the Color!</h1>
+    <div class="color-display">
+      <h2 id="color-name"></h2>
+    </div>
+    <div class="buttons">
+      <button class="color-btn" id="btn1"></button>
+      <button class="color-btn" id="btn2"></button>
+      <button class="color-btn" id="btn3"></button>
+      <button class="color-btn" id="btn4"></button>
+    </div>
+    <h2 id="result"></h2>
+    <button id="reset" onclick="resetGame()">Play Again</button>
+  </div>
+
+  <script>
+    const colorNames = ["Red", "Blue", "Green", "Yellow", "Pink", "Purple", "Orange", "Cyan", "Brown", "Black"];
+    let correctColor;
+    let buttons = document.querySelectorAll(".color-btn");
+    let colorNameDisplay = document.getElementById("color-name");
+    let resultDisplay = document.getElementById("result");
+
+    function generateRandomColor() {
+      const randomIndex = Math.floor(Math.random() * colorNames.length);
+      return colorNames[randomIndex];
+    }
+
+    function setButtonColors() {
+      const randomColors = [];
+      for (let i = 0; i < buttons.length; i++) {
+        const randomColor = generateRandomColor();
+        randomColors.push(randomColor);
+        buttons[i].style.backgroundColor = randomColor.toLowerCase();
+      }
+      
+      const correctColorIndex = Math.floor(Math.random() * buttons.length);
+      correctColor = randomColors[correctColorIndex];
+      colorNameDisplay.textContent = correctColor;
+    }
+
+    function checkAnswer(selectedButton) {
+      if (selectedButton.style.backgroundColor.toLowerCase() === correctColor.toLowerCase()) {
+        resultDisplay.textContent = "Correct!";
+        resultDisplay.style.color = "green";
+      } else {
+        resultDisplay.textContent = "Try Again!";
+        resultDisplay.style.color = "red";
+      }
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => checkAnswer(button));
+    });
+
+    function resetGame() {
+      resultDisplay.textContent = "";
+      setButtonColors();
+    }
+
+    window.onload = resetGame;
+  </script>
+</body>
+</html>
